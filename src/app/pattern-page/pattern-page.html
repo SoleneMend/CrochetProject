@@ -1,63 +1,62 @@
-<div class="pattern-page">
+<div class="waves-top"></div>
+<header class="header">
+  <h1>{{ content.name }}</h1>
+</header>
+<div class="waves-bottom"></div>
 
-  <header class="pattern-header">
-    <h1>{{ content.name }}</h1>
-  </header>
+<main class="content">
 
-  <main class="pattern-content">
+  <section class="card">
+    <h3>Liens</h3>
+    <div class="links">
+      @for (link of content.link; track $index) {
+        <a [href]="link" target="_blank" rel="noopener">{{ $index + 1 }} : Lien</a>
+      }
+    </div>
+  </section>
 
+  <section class="card">
+    <h3>Matériels</h3>
+    <ul class="tags">
+      @for (materiel of content.material; track $index) {
+        <li>{{ materiel }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Liste des points</h3>
+    @for (stitch of content.stitches; track $index) {
+      <p class="stitch">
+        <span class="abbr">{{ stitch.abbreviation }}</span>
+        {{ stitch.name }}
+        <a [routerLink]="stitch.linkWiki">lien wiki</a>
+      </p>
+    }
+  </section>
+
+  @for (part of content.parts; track $index) {
     <section class="card">
-      <h3>Liens</h3>
-      <div class="links">
-        @for (link of content.link; track $index) {
-          <a [href]="link" target="_blank" rel="noopener">{{ $index + 1 }} : Lien</a>
-        }
-      </div>
-    </section>
+      <h3>{{ part.name }}</h3>
 
-    <section class="card">
-      <h3>Matériels</h3>
+      <p class="label">Matériels :</p>
       <ul class="tags">
-        @for (materiel of content.material; track $index) {
-          <li>{{ materiel }}</li>
+        @for (material of part.materials; track $index) {
+          <li>{{ material }}</li>
         }
       </ul>
+
+      <ol class="steps">
+        @for (step of part.steps; track $index) {
+          <li>
+            @if (step.round) {
+              <strong>{{ step.round }} :</strong>
+            }
+            {{ step.description }}
+          </li>
+        }
+      </ol>
     </section>
+  }
 
-    <section class="card">
-      <h3>Liste des points</h3>
-      @for (stitch of content.stitches; track $index) {
-        <p class="stitch">
-          <span class="abbr">{{ stitch.abbreviation }}</span>
-          {{ stitch.name }}
-          <a [routerLink]="stitch.linkWiki">lien wiki</a>
-        </p>
-      }
-    </section>
-
-    @for (part of content.parts; track $index) {
-      <section class="card part">
-        <h3>{{ part.name }}</h3>
-
-        <p class="label">Matériels :</p>
-        <ul class="tags">
-          @for (material of part.materials; track $index) {
-            <li>{{ material }}</li>
-          }
-        </ul>
-
-        <ul class="steps">
-          @for (step of part.steps; track $index) {
-            <li>
-              @if (step.round) {
-                <strong>{{ step.round }} :</strong>
-              }
-              {{ step.description }}
-            </li>
-          }
-        </ul>
-      </section>
-    }
-
-  </main>
-</div>
+</main>

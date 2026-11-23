@@ -1,30 +1,28 @@
-<div class="stitch-page">
+<div class="waves-top"></div>
+<header class="header">
+  <h1>{{ content.abbreviation }} : {{ content.name }}</h1>
+</header>
+<div class="waves-bottom"></div>
 
-  <header class="stitch-header">
-    <h1>{{ content.abbreviation }} : {{ content.name }}</h1>
-  </header>
+<main class="content">
 
-  <main class="stitch-content">
+  @if (content.video) {
+    <a class="video-btn" [href]="content.video" target="_blank" rel="noopener">
+      ▶ Voir la vidéo
+    </a>
+  }
 
-    @if (content.video) {
-      <a class="video-btn" [href]="content.video" target="_blank" rel="noopener">
-        ▶ Voir la vidéo
-      </a>
+  <div class="steps-grid">
+    @for (step of content.steps; track $index) {
+      <section class="card">
+        <h3>Étape {{ $index + 1 }}</h3>
+        <p>{{ step.description }}</p>
+
+        @if (step.img) {
+          <img [src]="step.img" [alt]="'Étape ' + ($index + 1)">
+        }
+      </section>
     }
+  </div>
 
-    <div class="steps-grid">
-      @for (step of content.steps; track $index) {
-        <section class="card">
-          <h3>Étape {{ $index + 1 }}</h3>
-
-          <p>{{ step.description }}</p>
-
-          @if (step.img) {
-            <img [src]="step.img" [alt]="'Étape ' + ($index + 1)">
-          }
-        </section>
-      }
-    </div>
-
-  </main>
-</div>
+</main>

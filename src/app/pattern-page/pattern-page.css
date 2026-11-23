@@ -1,171 +1,157 @@
+@import "./../../styles.css";
+
 :host {
-  --cream: #f2ecda;
-  --coral: #e88d6e;
-  --coral-dark: #d4724f;
-  --peach: #f9cdb5;
-  --text: #5a4036;
-  --scallop: 9px; /* rayon des festons */
+    --banner: var(--orange, #e88d6e);
+    --accent: #d4724f;
+    --peach: #f9cdb5;
+    --text: #5a4036;
 
-  display: block;
-  background: var(--cream);
-  min-height: 100vh;
-  color: var(--text);
-  font-family: "Poppins", "Segoe UI", sans-serif;
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: var(--beige);
+    color: var(--text);
+    font-family: "Poppins", "Segoe UI", sans-serif;
 }
 
-.pattern-page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding-top: 18px; /* fine bande crème au-dessus du bandeau */
+/* ---------- Vagues (comme la page d'accueil) ---------- */
+
+/* Haut du bandeau = ton .pattern-waves-bottom */
+.waves-top {
+    width: 100%;
+    height: 25px;
+    background-color: var(--banner);
+
+    position: relative;
+    z-index: 2;
 }
 
-/* ---------- Bandeau avec bords festonnés ---------- */
-.pattern-header {
-  position: relative;
-  background: var(--coral);
-  padding: 56px 24px;
-  text-align: center;
+.waves-top::before {
+    content: "";
+    position: absolute;
+    margin-top: -1px;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at 25px 0,
+        var(--beige) 24px,
+        transparent 25px
+    );
+
+    background-size: 50px 25px;
+    background-repeat: repeat-x;
+
+    filter: drop-shadow(0px 4px 22.5px var(--dark-pink));
+    clip-path: inset(0 -50px -50px -50px);
 }
 
-.pattern-header::before,
-.pattern-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: var(--scallop);
-  background-size: calc(var(--scallop) * 2) var(--scallop);
-  background-repeat: repeat-x;
+/* Bas du bandeau = ton .pattern-waves-top */
+.waves-bottom {
+    width: 100%;
+    height: 25px;
+
+    background: radial-gradient(
+        circle at 25px 25px,
+        var(--beige) 24px,
+        transparent 25px
+    );
+
+    background-size: 50px 25px;
+    background-repeat: repeat-x;
+
+    filter: drop-shadow(0px -4px 22.5px var(--orange));
+    clip-path: inset(-50px 0 0 0);
+
+    margin-top: -25px;
+    position: relative;
+    z-index: 2;
 }
 
-/* festons du haut */
-.pattern-header::before {
-  top: 0;
-  background-image: radial-gradient(
-    circle at 50% 0,
-    var(--cream) calc(var(--scallop) - 0.5px),
-    transparent var(--scallop)
-  );
+/* ---------- Bandeau ---------- */
+.header {
+    background: var(--banner);
+    padding: 48px 24px calc(48px + 25px);
+    text-align: center;
 }
 
-/* festons du bas */
-.pattern-header::after {
-  bottom: 0;
-  background-image: radial-gradient(
-    circle at 50% 100%,
-    var(--cream) calc(var(--scallop) - 0.5px),
-    transparent var(--scallop)
-  );
-}
-
-.pattern-header h1 {
-  margin: 0;
-  font-size: 1.6rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: var(--peach);
+.header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--peach);
 }
 
 /* ---------- Contenu ---------- */
-.pattern-content {
-  padding: 32px 20px 56px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.content {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 32px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.45);
-  border: 2px dashed var(--coral);
-  border-radius: 16px;
-  padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px dashed var(--banner);
+    border-radius: 16px;
+    padding: 20px 22px;
 }
 
 .card h3 {
-  margin: 0 0 12px;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--coral-dark);
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--accent);
 }
 
-.label {
-  margin: 12px 0 6px;
-  font-weight: 500;
-}
+.label { margin: 12px 0 6px; font-weight: 500; }
 
-/* ---------- Liens ---------- */
-a {
-  color: var(--coral-dark);
-  text-underline-offset: 3px;
-}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--banner); }
 
-a:hover {
-  color: var(--coral);
-}
+.links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-
-/* ---------- Matériels (pastilles) ---------- */
 .tags {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .tags li {
-  background: var(--coral);
-  color: #fff;
-  padding: 4px 14px;
-  border-radius: 999px;
-  font-size: 0.9rem;
+    background: var(--banner);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
 }
 
-/* ---------- Points ---------- */
-.stitch {
-  margin: 8px 0;
-}
+.stitch { margin: 8px 0; }
 
 .abbr {
-  display: inline-block;
-  min-width: 42px;
-  margin-right: 6px;
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: var(--peach);
-  color: var(--coral-dark);
-  font-weight: 600;
-  text-align: center;
+    display: inline-block;
+    min-width: 42px;
+    margin-right: 6px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--peach);
+    color: var(--accent);
+    font-weight: 600;
+    text-align: center;
 }
 
-/* ---------- Étapes ---------- */
-.steps {
-  margin: 16px 0 0;
-  padding-left: 22px;
-}
+.steps { margin: 16px 0 0; padding-left: 22px; }
+.steps li { margin-bottom: 10px; line-height: 1.5; }
+.steps li::marker { color: var(--banner); font-weight: 600; }
+.steps strong { color: var(--accent); }
 
-.steps li {
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
-
-.steps li::marker {
-  color: var(--coral);
-  font-weight: 600;
-}
-
-.steps strong {
-  color: var(--coral-dark);
-}
-
-/* ---------- Mobile ---------- */
 @media (max-width: 480px) {
-  .pattern-header { padding: 40px 16px; }
-  .pattern-header h1 { font-size: 1.3rem; }
+    .header { padding: 36px 16px calc(36px + 25px); }
+    .header h1 { font-size: 1.3rem; }
+    .content { padding: 24px 14px 40px; }
 }
