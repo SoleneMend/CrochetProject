@@ -1,10 +1,61 @@
 @import "./../../styles.css";
 
 .header {
-    color : var(--dark-beige);
+    color: var(--dark-beige);
     background-color: var(--yellow);
 
-    height: 50vh;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+
+    .hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+
+        padding: 24px 24px 48px;
+        text-align: center;
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 600;
+        }
+
+        p {
+            margin: 0;
+            max-width: 520px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+    }
+
+    .cta {
+        margin-top: 8px;
+        padding: 12px 28px;
+        border-radius: 999px;
+
+        background-color: var(--beige);
+        color: var(--dark-beige);
+        font-weight: 600;
+        text-decoration: none;
+
+        transition: transform 0.2s, background-color 0.2s;
+
+        &:hover {
+            background-color: var(--orange);
+            color: var(--beige);
+            transform: translateY(-2px);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--dark-beige);
+            outline-offset: 3px;
+        }
+    }
 }
 
 .pattern-waves-top {
@@ -29,10 +80,8 @@
 }
 
 .pattern {
-    color : var(--dark-beige);
+    color: var(--dark-beige);
     background-color: var(--beige);
-
-    height: 50vh;
 }
 
 .pattern-waves-bottom {
@@ -79,4 +128,9 @@
     margin-top: -25px;
     position: relative;
     z-index: 2;
+}
+
+#patterns,
+#stitches {
+    scroll-margin-top: 25px;
 }

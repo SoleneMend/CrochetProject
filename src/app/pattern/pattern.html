@@ -1,14 +1,20 @@
 <section class="main-pattern">
     <h1> Pattern </h1>
-    
+
     <h2> Pattern List </h2>
-    
+
     <article class="pattern-list">
-        @for (pattern of patternList; track $index) {
-            <app-pattern-block 
+        @for (pattern of visiblePatterns(); track $index) {
+            <app-pattern-block
                 [content]="pattern"
                 [index]="$index"
             />
         }
     </article>
+
+    @if (hasMore()) {
+        <button type="button" class="more" (click)="showMore()">
+            Voir plus de patrons
+        </button>
+    }
 </section>

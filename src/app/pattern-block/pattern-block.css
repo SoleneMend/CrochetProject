@@ -1,30 +1,60 @@
+:host {
+    display: block;
+}
+
 a {
+    display: block;
     text-decoration: none;
-    
+
     .basepatterns {
         display: flex;
         flex-direction: column;
         align-items: center;
-        text-align: center;
-        justify-content: space-around;
+        gap: 8px;
 
-        height: 30vh;
-        width: 20vw;
+        width: 100%;
+        aspect-ratio: 15 / 16;
+        box-sizing: border-box;
+        padding: 8% 7% 6%;
+
         background-color: var(--light-orange);
+        border: 1px solid color-mix(in srgb, var(--orange) 45%, transparent);
         border-radius: 15px;
 
-        padding-top: 10px;
-        padding-bottom: 10px;
-        
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 14px color-mix(in srgb, var(--orange) 35%, transparent);
+        }
+
         .block-image {
-            width: 85%;
-            height: 70%;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
             background-color: var(--orange);
-            border-radius: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
         }
-    
+
         .title-patterns {
-            color : var(--orange);
+            margin: 0;
+            font-size: clamp(0.7rem, 1.2vw, 1rem);
+            font-weight: 400;
+            color: var(--orange);
+            overflow-wrap: anywhere;
         }
+    }
+
+    &:focus-visible .basepatterns {
+        outline: 3px solid var(--orange);
+        outline-offset: 3px;
     }
 }

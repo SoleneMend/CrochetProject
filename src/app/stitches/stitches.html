@@ -1,14 +1,73 @@
 <section class="main-stitch">
     <h1> Stitches </h1>
-    
+
     <h2> Stitches List </h2>
-    
+
+    <div class="stitches-controls">
+        <label class="search">
+            <span class="sr-only">Rechercher un point</span>
+            <input
+                type="search"
+                placeholder="Rechercher un point (nom ou abréviation)"
+                [value]="search()"
+                (input)="onSearch($event)"
+            >
+        </label>
+
+        <label class="sort">
+            <span class="sr-only">Trier les points</span>
+            <select [value]="sort()" (change)="onSort($event)">
+                <option value="default">Ordre d'origine</option>
+                <option value="asc">A → Z</option>
+                <option value="desc">Z → A</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="categories" role="group" aria-label="Filtrer par catégorie">
+        <button
+            type="button"
+            class="chip"
+            [class.active]="category() === 'all'"
+            [attr.aria-pressed]="category() === 'all'"
+            (click)="setCategory('all')"
+        >
+            Tous
+        </button>
+
+        @for (cat of categories; track cat.value) {
+            <button
+                type="button"
+                class="chip"
+                [class.active]="category() === cat.value"
+                [attr.aria-pressed]="category() === cat.value"
+                (click)="setCategory(cat.value)"
+            >
+                {{ cat.label }}
+            </button>
+        }
+    </div>
+
+    <p class="results-count" aria-live="polite">
+        {{ filteredStitches().length }} point(s)
+    </p>
+
     <article class="stitches-list">
-        @for (stitch of stitchesList; track $index) {
-            <app-stitches-block 
-                [content]="stitch"
-                [index]="$index"
+        @for (item of visibleStitches(); track item.index) {
+            <app-stitches-block
+                [content]="item.stitch"
+                [index]="item.index"
             />
         }
     </article>
+
+    @if (filteredStitches().length === 0) {
+        <p class="empty">Aucun point ne correspond à ta recherche.</p>
+    }
+
+    @if (hasMore()) {
+        <button type="button" class="more" (click)="showMore()">
+            Voir plus de points
+        </button>
+    }
 </section>

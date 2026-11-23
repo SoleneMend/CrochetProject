@@ -1,13 +1,18 @@
-<div class="header">
+<header id="top" class="header">
     <app-navbar />
-    <p>HEADER</p>
-</div>
+
+    <div class="hero">
+        <h1>Patrons de crochet pas à pas</h1>
+        <p>Des modèles clairs, des points expliqués en vidéo.</p>
+        <a class="cta" routerLink="/" fragment="patterns">Découvrir les patrons</a>
+    </div>
+</header>
 
 <div class="pattern-waves-top"></div>
-<app-pattern class="pattern"/>
+<app-pattern id="patterns" class="pattern" />
 <div class="pattern-waves-bottom"></div>
 
-<app-stitches />
+<app-stitches id="stitches" />
 
 <div class="footer-waves-top"></div>
 <app-footer-block />

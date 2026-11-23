@@ -1,34 +1,70 @@
+:host {
+    display: block;
+}
+
 a {
+    display: block;
     text-decoration: none;
-    
+
     .baseStitches {
         display: flex;
         flex-direction: column;
         align-items: center;
-        text-align: center;
-        justify-content: space-around;
+        gap: 4px;
 
-        height: 20vh;
-        width: 15vw;
+        width: 100%;
+        aspect-ratio: 1 / 1.1;
+        box-sizing: border-box;
+        padding: 8% 8% 6%;
+
         background-color: var(--light-pink);
-        border-radius: 15px;
+        border: 1px solid color-mix(in srgb, var(--dark-pink) 35%, transparent);
+        border-radius: 10px;
+        text-align: center;
 
-        padding-top: 10px;
-        padding-bottom: 10px;
-        
-        .block-image {
-            width: 85%;
-            height: 70%;
-            background-color: var(--dark-pink);
-            border-radius: 15px;
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px color-mix(in srgb, var(--dark-pink) 45%, transparent);
         }
-    
-        .text-stitches {
-            color : var(--dark-pink);
 
-            .abbreviation-stitches{
+        .block-image {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            background-color: var(--dark-pink);
+            border-radius: 8px;
+            overflow: hidden;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .text-stitches {
+            color: var(--dark-pink);
+            line-height: 1.2;
+
+            h3,
+            h4 {
+                margin: 0;
+                font-size: clamp(0.5rem, 0.9vw, 0.8rem);
+                font-weight: 400;
+                overflow-wrap: anywhere;
+            }
+
+            .abbreviation-stitches {
                 font-style: italic;
             }
         }
+    }
+
+    &:focus-visible .baseStitches {
+        outline: 3px solid var(--dark-pink);
+        outline-offset: 3px;
     }
 }
